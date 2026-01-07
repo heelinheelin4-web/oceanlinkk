@@ -1,0 +1,138 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  min-height: 100vh;
+  background: linear-gradient(#020b1f, #041a3a, #042f4b);
+  font-family: 'Segoe UI', sans-serif;
+  color: white;
+  overflow-x: hidden; /* horizontal hidden */
+  overflow-y: auto;   /* vertical scroll allowed */
+  padding-bottom: 50px;
+}
+
+/* Canvases stay fixed */
+canvas {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  z-index: 0;
+}
+
+/* Main content container */
+.container {
+  position: relative;
+  z-index: 2;
+  max-width: 400px; /* max width for large screens */
+  margin: 60px auto;
+  padding: 20px;
+  text-align: center;
+}
+
+/* Avatar */
+.avatar {
+  width: 110px;
+  height: 110px;
+  border-radius: 50%;
+  border: 2px solid rgba(255,255,255,0.4);
+  margin-bottom: 15px;
+}
+
+/* Text */
+h1 {
+  font-size: 26px;
+}
+
+.subtitle {
+  font-size: 14px;
+  opacity: 0.85;
+  margin-bottom: 25px;
+}
+
+/* Glass buttons with dark gradient liner */
+.card {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+
+  margin: 10px;
+  padding: 14px 18px;
+
+  background: rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(12px);
+  border-radius: 14px;
+
+  text-decoration: none;
+  color: white;
+  font-size: 16px;
+  transition: 0.3s;
+  overflow: hidden;
+  min-width: 140px;
+}
+
+/* Gradient border liner */
+.card::before {
+  content: '';
+  position: absolute;
+  top: -2px;
+  left: -2px;
+  right: -2px;
+  bottom: -2px;
+  background: linear-gradient(45deg, #042f4b, #042f4b, #042f4b, #042f4b);
+  border-radius: 16px;
+  z-index: -1;
+  filter: blur(6px);
+  opacity: 0.9;
+}
+
+/* Hover effect */
+.card:hover {
+  background: rgba(255, 255, 255, 0.2);
+  transform: scale(1.05);
+}
+
+/* Responsive layout for buttons */
+.buttons-grid {
+  display: grid;
+  grid-template-columns: 1fr; /* single column default */
+  gap: 12px;
+  justify-items: center;
+}
+
+/* Tablet and larger: 2 columns */
+@media screen and (min-width: 600px) {
+  .buttons-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+/* Laptop / large screen: 3 columns */
+@media screen and (min-width: 900px) {
+  .buttons-grid {
+    grid-template-columns: 1fr 1fr 1fr;
+  }
+}
+
+/* Adjust font and padding for mobile */
+@media screen and (max-width: 400px) {
+  .card {
+    font-size: 14px;
+    padding: 12px 14px;
+  }
+
+  h1 {
+    font-size: 22px;
+  }
+
+  .subtitle {
+    font-size: 12px;
+  }
+}
